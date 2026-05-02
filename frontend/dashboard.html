@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MindBridge Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="nav-icon">&#9788;</span>
+    <span class="nav-name">MindBridge</span>
+  </div>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Chat</a>
+    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+  </div>
+  <div class="nav-status">
+    <span class="status-dot" id="status-dot"></span>
+    <span class="status-text" id="status-text">Connecting...</span>
+  </div>
+</nav>
+
+<main class="dashboard-layout">
+  <div class="dash-header">
+    <h1 class="dash-title">Session Analytics</h1>
+    <p class="dash-sub">Emotion and distress trends from your conversation</p>
+  </div>
+
+  <div id="no-session" class="no-session">
+    <div class="no-session-icon">&#128200;</div>
+    <p>No session data yet. Start a conversation first.</p>
+    <a href="index.html" class="go-chat-btn">Go to Chat</a>
+  </div>
+
+  <div id="dashboard-content" style="display:none">
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Total Messages</div>
+        <div class="metric-val" id="d-total">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Avg Distress</div>
+        <div class="metric-val" id="d-distress">0%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Top Emotion</div>
+        <div class="metric-val" id="d-top-emotion">-</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Session ID</div>
+        <div class="metric-val metric-small" id="d-session">-</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Emotion Distribution</div>
+        <canvas id="emotion-chart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Distress Over Time</div>
+        <canvas id="distress-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <div class="chart-title">Message Timeline</div>
+      <div id="timeline-list" class="timeline-list"></div>
+    </div>
+  </div>
+</main>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
